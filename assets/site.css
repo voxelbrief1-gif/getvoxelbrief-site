@@ -155,7 +155,7 @@ input,textarea,select{font:400 16px/1.4 Archivo,Arial,sans-serif;color:var(--ink
 .foot a{display:block;padding:7px 0;text-underline-offset:4px;text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot b{display:block;margin-bottom:6px}
 .foot small{font-size:14px;display:block;margin-top:30px;max-width:92ch}
-.word{font-stretch:125%;font-weight:900;font-size:17.5vw;letter-spacing:-.065em;line-height:.74;margin:34px 0 -.035em .06em;white-space:nowrap}
+.word{font-stretch:125%;font-weight:900;font-size:17vw;letter-spacing:-.065em;line-height:.74;margin:34px 0 -.035em .06em;white-space:nowrap}
 
 /* guide + article */
 .gh{background:#101216;color:#fff}
