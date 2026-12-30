@@ -1,4 +1,4 @@
-/* Voxelbrief site. No cookies, no tracking. A YouTube video loads only after a press on it. */
+/* Voxelbrief site. No cookies; visits are counted as totals by GoatCounter. A YouTube video loads only after a press on it. */
 {
 const V={site:'getvoxelbrief.com',count:'https://abacus.jasoncameron.dev',space:'voxelbrief-site',send:''}; /* send = address of our private question list; empty = not connected yet */
 const d=document,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)],el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -61,7 +61,8 @@ $$('[data-print]').forEach(b=>b.onclick=()=>print());
 $$('[data-share]').forEach(b=>b.onclick=async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch{b.textContent=u}});
 $$('[data-work]').forEach(b=>b.onclick=()=>{const p=b.closest('.end');p.querySelectorAll('[data-work]').forEach(x=>x.disabled=true);hit(b.dataset.work);p.querySelector('.after').textContent=b.dataset.say});
 /* videos: the player comes in only when you press */
-const play=a=>{const i=el('iframe');i.src=`https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1&playsinline=1&rel=0`;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';i.title=a.querySelector('b').textContent;a.querySelector('.im').replaceWith(i);a.classList.add('on');a.removeAttribute('href')};
+const tell=(p,t)=>{try{window.goatcounter?.count?.({path:p,title:t,event:true})}catch{}};
+const play=a=>{tell('play-'+a.dataset.v,a.querySelector('b').textContent);const i=el('iframe');i.src=`https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1&playsinline=1&rel=0`;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';i.title=a.querySelector('b').textContent;a.querySelector('.im').replaceWith(i);a.classList.add('on');a.removeAttribute('href')};
 const film=k=>{const v=DATA.vid[k],a=link('https://www.youtube.com/watch?v='+k,''),m=el('span','im'),i=el('img');a.className='yt'+(v.s?' up':'');a.dataset.v=k;i.src=DATA.img+v.i+'.jpg';i.alt='';m.append(i,el('span','play'));a.append(m,el('b','',v.t),el('small','','Plays here, from YouTube'));return a};
 $$('.yt[data-late]').forEach(a=>{if(Date.now()>Date.parse(a.dataset.from)){a.replaceWith(film(a.dataset.late));$$('[data-before]').forEach(x=>x.remove())}});
 d.addEventListener('click',e=>{const a=e.target.closest('.yt');if(a&&!a.classList.contains('on')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();play(a)}});
