@@ -9,6 +9,9 @@ const link=(t,x)=>{const a=el('a','',x);a.href=t;if(/^https/.test(t)&&!t.include
 /* menu */
 const mb=$('.mb'),mn=$('.menu');if(mb)mb.onclick=()=>mb.setAttribute('aria-expanded',mn.classList.toggle('on'));
 $$('.menu a').forEach(a=>a.addEventListener('click',()=>mn.classList.remove('on')));
+const dd=$('.dd');if(dd){d.addEventListener('click',e=>{if(!dd.contains(e.target))dd.open=false});d.addEventListener('keydown',e=>{if(e.key=='Escape'&&dd.open){dd.open=false;dd.firstElementChild.focus()}})}
+/* console filter on the gear and videos pages */
+$$('.flt').forEach(f=>{const B=[...f.children];B.forEach(b=>b.onclick=()=>{const k=b.dataset.k;B.forEach(x=>x.setAttribute('aria-pressed',x==b));$$(f.dataset.f).forEach(c=>c.hidden=!!k&&!c.dataset.c.split(' ').includes(k))})});
 /* sliding banner */
 const T=$('#track');if(T){
  const S=[...T.children],D=$$('.ctl .d'),pz=$('.pz');let n=0,run=!still,tm;
