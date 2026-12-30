@@ -191,8 +191,8 @@ input,textarea,select{font:400 16px/1.4 Archivo,Arial,sans-serif;color:var(--ink
 
 /* which PS5 */
 .soft{background:var(--soft)}.sub{font-size:19px;margin:12px 0 26px}.soft h1{font-size:clamp(33px,4.6vw,62px);max-width:16em}
-.wh{background:#fff;border-radius:22px;padding:clamp(18px,2.6vw,36px)}
-.wh .no{color:var(--o2);font-weight:700;margin-bottom:6px}.wh h2,.wq h3{font-size:clamp(22px,2.2vw,31px)}
+.chk{background:#fff;border-radius:22px;padding:clamp(18px,2.6vw,36px)}
+.chk .no,.wr .no{color:var(--o2);font-weight:700;margin-bottom:6px}.chk h2,.wq h3{font-size:clamp(22px,2.2vw,31px)}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
 .big button{border:0;padding:0;background:var(--soft);border-radius:var(--r);overflow:hidden;cursor:pointer;font:700 18px/1.2 Archivo,Arial,sans-serif;color:var(--ink)}
 .big img{width:100%;aspect-ratio:600/728;object-fit:cover}.big b{display:grid;place-items:center;min-height:58px;padding:8px 10px}
