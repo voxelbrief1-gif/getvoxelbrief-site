@@ -270,3 +270,5 @@ body{font-size:16px}
 input[type=checkbox]{appearance:none;width:26px;height:26px;border:2px solid #5a6c9c;border-radius:7px;background:var(--dk);display:inline-grid;place-content:center;flex:none;cursor:pointer}input[type=checkbox]::before{content:"";width:13px;height:7px;border:solid var(--dk);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}input[type=checkbox]:checked{background:var(--o);border-color:var(--o)}input[type=checkbox]:checked::before{opacity:1}input[type=checkbox]:focus-visible{outline:3px solid #8fc2ff;outline-offset:3px}
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:34px}.posts h2{font-size:clamp(21px,2vw,27px);padding:0 20px;margin:18px 0 6px}.wr[hidden]{display:none}#pk .wv img{width:100%;aspect-ratio:600/728;object-fit:cover;border-radius:var(--r)}
 @media(max-width:720px){.posts{grid-template-columns:1fr}#pk .wv{max-width:200px}}
+.head p,.sl p,.sub,.gh p{text-wrap:balance}#pk .wr{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+@media(max-width:720px){#pk .wr{grid-template-columns:1fr}}
