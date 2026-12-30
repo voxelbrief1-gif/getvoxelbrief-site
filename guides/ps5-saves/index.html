@@ -1,203 +1,31 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PS5 saves checklist</title>
-<meta name="description" content="Free checklist: find out if your PS5 or PS4 saves have a second copy, and make one before the console breaks or goes in for repair.">
-<meta property="og:title" content="If your PS5 dies tonight, do your saves die too?"><meta property="og:description" content="Free checklist: check in seconds, then make a second copy, with or without PlayStation Plus."><meta property="og:type" content="article"><meta property="og:url" content="https://getvoxelbrief.com/guides/ps5-saves/"><meta property="og:image" content="https://getvoxelbrief.com/guides/ps5-saves/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://getvoxelbrief.com/guides/ps5-saves/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d93d12'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
-<style>
-@font-face{font-family:Head;src:url(head.woff2) format("woff2");font-weight:800;font-display:swap}
-:root{color-scheme:light;--ink:#1d1b1c;--soft:#5b5557;--hot:#d93d12;--deep:#22394a;--line:#dcd8d6;--pale:#eef3f6;--ok:#1d7a4c}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3,.num,.pick,.cta{font-family:Head,"Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1.05;margin:0}
-.in{max-width:680px;margin:0 auto;padding:0 20px}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
-header{background:var(--hot);color:#fff}
-header .top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;max-width:680px;margin:0 auto;font-size:15px;font-weight:600}
-header .top a{text-decoration:none}
-header img{display:block;width:100%;height:auto;aspect-ratio:10/7;object-fit:cover;object-position:50% 0}
-header .in{padding:22px 20px 26px}
-h1{font-size:44px}
-header p{margin:10px 0 0;font-size:18px}
-.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
-.bar .in{display:flex;align-items:center;gap:10px;padding:10px 20px}
-.bar b{flex:1;font-weight:600;font-size:15px;line-height:1.25}
-.copy{width:44px;height:34px;border-radius:7px;border:2px dashed #8fa6b5;color:#8fa6b5;font-size:13px;font-weight:700;text-align:center;line-height:30px}
-.copy.on{border:2px solid #fff;background:#fff;color:var(--deep)}
-.copy.two.on{background:#9ff0c4;border-color:#9ff0c4}
-section{padding:30px 0 6px}
-.pick{font-size:27px}
-.seg{display:flex;gap:8px;margin:14px 0 4px}
-.seg button{flex:1;min-height:52px;border:2px solid var(--line);background:#fff;border-radius:10px;font:600 16px/1.1 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);cursor:pointer;padding:4px}
-.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.note{font-size:15px;color:var(--soft);margin:10px 0 0}
-.step{border-top:1px solid var(--line);padding:26px 0 24px;margin-top:22px}
-.step+.step{margin-top:0}
-.step h2{font-size:31px}
-.step>p{margin:8px 0 0}
-ol{list-style:none;margin:16px 0 0;padding:0;counter-reset:n}
-ol li{counter-increment:n;position:relative;padding:0 0 14px 44px}
-ol li::before{content:counter(n);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--deep);font-weight:700;font-size:15px;line-height:30px;text-align:center}
-kbd{font:600 16px/1.35 Inter,system-ui,-apple-system,sans-serif;background:var(--pale);border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.way{border-radius:14px;padding:20px 18px 8px;margin-top:16px;background:var(--pale)}
-.way.free{background:#fdebe4}
-.way h3{font-size:25px}
-.way p{margin:6px 0 0}
-.way kbd,.way ol li::before{background:#fff}
-.tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--deep);border-radius:6px;padding:3px 9px;margin-bottom:10px}
-.free .tag{background:var(--hot)}
-label.done{display:flex;gap:12px;align-items:center;min-height:56px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;margin-top:14px;font-weight:600;cursor:pointer;background:#fff}
-label.done input{width:26px;height:26px;margin:0;accent-color:var(--ok);flex:none}
-label.done:has(input:checked){border-color:var(--ok);background:#e7f7ee}
-.warn{background:var(--deep);color:#fff;margin-top:26px;padding:30px 0 28px}
-.warn h2{font-size:31px}
-.warn ul{margin:14px 0 0;padding:0;list-style:none}
-.warn li{padding:12px 0;border-top:1px solid #4b6271}
-.warn li b{display:block}
-.cta{display:block;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--hot);color:#fff;font-size:23px;text-align:center;padding:16px;text-decoration:none;cursor:pointer;margin-top:12px}
-.cta.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:14px}
-nav{display:flex;gap:18px;flex:none;white-space:nowrap}
-nav a{text-decoration:underline!important;text-underline-offset:4px;padding:10px 0;margin:-10px 0}
-.vote{border:2px solid var(--ink);border-radius:14px;padding:22px 18px 20px;margin-top:10px}
-.vote .two{display:flex;gap:10px;margin-top:14px}
-.vote button{flex:1;min-height:56px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:600 18px/1 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);cursor:pointer}
-.vote button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
-.vote #vn[aria-pressed=true]{background:var(--deep);border-color:var(--deep)}
-.vote ul{margin:12px 0 0;padding:0 0 0 20px}.vote li{margin:0 0 8px}
-.count{display:flex;align-items:baseline;gap:10px;margin:16px 0 0}.count b{font-family:Head,Arial,sans-serif;font-size:40px;line-height:1;color:var(--ok)}
-.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:16px -20px 0;padding:0 20px 10px}
-.shelf a{flex:0 0 142px;scroll-snap-align:start;scroll-margin-left:20px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.25}
-.shelf img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;margin-bottom:8px;background:var(--pale)}
-.say{margin:14px 0 0;padding:0;list-style:none}.say li{border-top:1px solid var(--line);padding:14px 0}.say q{display:block;font-size:18px}.say span{font-size:15px;color:var(--soft)}
-.ask{background:var(--pale);border-radius:14px;padding:24px 18px 20px;margin-top:30px}
-footer{margin-top:24px;border-top:1px solid var(--line)}
-footer{padding:26px 0 40px;font-size:15px;color:var(--soft)}
-footer p{margin:0 0 12px}
-[hidden]{display:none!important}
-body:not([data-c=ps4]) .p4,body[data-c=ps4] .p5,body[data-c=ps4] .new,body[data-c=ps5] .new,body[data-c=slim] .old,body[data-c=pro] .old,body[data-c=ps4] .old{display:none}
-@media(min-width:700px){header img{max-height:440px;object-position:50% 30%}h1{font-size:58px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
-<body data-c="ps5">
-<header>
-<div class="top"><span>Voxelbrief</span><nav aria-label="Main"><a href="https://vid.site/voxelbrief">All guides</a><a href="#ask">Ask</a></nav></div>
-<img src="mike.jpg" alt="Mike, our 3D character in an orange hoodie, reading this guide on his phone" width="1200" height="840">
-<div class="in"><h1>If your <span id="hc">PS5</span> dies tonight, do your saves die too?</h1>
-<p>Three steps to check, and to make a second copy.</p></div>
-</header>
-<div class="bar"><div class="in"><b id="state" role="status">Copies of your saves: 1 for sure</b><span class="copy on" id="c1">PS5</span><span class="copy two" id="c2">2nd</span></div></div>
-<main class="in">
-<section>
-<h2 class="pick" id="pk">Which console do you have?</h2>
-<div class="seg" role="group" aria-labelledby="pk">
-<button data-k="ps5" aria-pressed="true">PS5</button><button data-k="slim" aria-pressed="false">Slim</button><button data-k="pro" aria-pressed="false">Pro</button><button data-k="ps4" aria-pressed="false">PS4</button></div>
-<p class="note p5">The menus are the same on every PS5. Only the USB ports differ, and we show yours below.</p>
-<p class="note p4">On a PS4 you can copy your saves to a USB drive for free, game by game.</p>
-</section>
+<html lang="en"><head><meta charset="utf-8"><title>PS5 saves: check and back them up before it breaks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="See in a few seconds if your PS5 saves have a second copy, then make one: free with a USB drive, or with PS Plus. PS4 too."><meta name="theme-color" content="#c93c06"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 2h9a4 4 0 0 1 4 4v22a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3z' fill='%23c93c06'/%3E%3Crect x='14' y='8' width='4' height='16' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/site.css"><link rel="canonical" href="https://getvoxelbrief.com/guides/ps5-saves/"><meta property="og:title" content="PS5 saves: check and back them up before it breaks"><meta property="og:description" content="See in a few seconds if your PS5 saves have a second copy, then make one: free with a USB drive, or with PS Plus. PS4 too."><meta property="og:image" content="https://getvoxelbrief.com/img/h_saves.jpg"><meta property="og:url" content="https://getvoxelbrief.com/guides/ps5-saves/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Check and back up your PS5 saves", "image": "https://getvoxelbrief.com/img/sv_menu.jpg", "step": [{"@type": "HowToStep", "name": "Check one game", "text": "Highlight the game on the home screen, press Options and choose Check Sync Status of Saved Data."}, {"@type": "HowToStep", "name": "Make a second copy", "text": "Back up the PS5 to a FAT32 or exFAT USB drive under Settings, System, System Software, Back Up and Restore. Or turn on auto-sync with PlayStation Plus."}, {"@type": "HowToStep", "name": "Do it again before a repair", "text": "A console can come back from service empty, so make a fresh copy first."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my saves gone if the PS5 breaks?", "acceptedAnswer": {"@type": "Answer", "text": "They can be, if that console holds the only copy. A console can also come back from service empty."}}, {"@type": "Question", "name": "Can I copy PS5 saves to USB one by one?", "acceptedAnswer": {"@type": "Answer", "text": "No, on a PS5 the USB way is a backup of the console, where you choose what goes in. On a PS4 you can copy saves game by game."}}, {"@type": "Question", "name": "Do trophies come with a USB backup?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sync them with PlayStation Network before you start."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getvoxelbrief.com/"}, {"@type": "ListItem", "position": 2, "name": "PS5 saves checklist", "item": "https://getvoxelbrief.com/guides/ps5-saves/"}]}</script></head><body data-c="ps5">
+<header class="top"><div class="w"><a class="logo" href="../../#home" aria-label="Voxelbrief, home"><i></i>voxelbrief</a>
+<button class="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="menu" aria-label="Main"><a href="../../#guides">Guides</a><a href="../../#ask">Ask Mike</a><a href="../../guides/which-ps5/">Which PS5?</a><a href="../../blog/clean-ps5-dust-vacuum/">Blog</a><a href="../../#desk">Gear</a><a href="../../#about">About</a><a href="../../#work">Work with us</a></nav></div></header>
+<main><section class="gh amber"><div class="w"><div><h1>If your <span id="hc">PS5</span> dies tonight, do your saves die too?</h1><p>Three steps to check, and to make a second copy.</p><p class="meta"><span>PS5, Slim, Pro, PS4</span><span>Last checked December 30, 2026</span></p></div><img src="../../img/h_saves_m.jpg" alt="A game save breaks into pieces in front of a dark PS5" width="860" height="577"></div></section>
+<div class="w"><p class="cr"><a href="../../#home">Home</a> / <a href="../../#guides">Guides</a> / PS5 saves checklist</p></div>
+<div class="w two"><div><div class="pickc" id="pickc"><h2>Which console do you have?</h2><div class="chips"><button type="button" data-k="ps5" aria-pressed="true">PS5</button><button type="button" data-k="slim" aria-pressed="false">PS5 Slim</button><button type="button" data-k="pro" aria-pressed="false">PS5 Pro</button><button type="button" data-k="ps4" aria-pressed="false">PS4</button></div><p class="p5">The menus are the same on every PS5. Only the USB ports differ, and we show yours below.</p><p class="p4">On a PS4 you can copy your saves to a USB drive for free, game by game.</p></div>
+<ol class="steps">
+<li class="st p5"><div><h2>Check one game</h2><p>Start with the game you’d hate to lose.</p><ol class="do"><li>On the home screen, highlight the game.</li><li>Press the <kbd>Options</kbd> button on your controller.</li><li>Choose <kbd>Check Sync Status of Saved Data</kbd></li></ol><p>Not synced, or no PlayStation Plus? Then this console may hold the only copy.</p><label class="ok"><input type="checkbox" id="t1">I checked my game</label></div><img src="../../img/sv_sync.jpg" alt="The Options menu with Check Sync Status of Saved Data" width="960" height="600" loading=lazy></li>
+<li class="st p4"><div><h2>Plug in a USB drive</h2><p>It has to be formatted as FAT32 or exFAT. Stay signed in to your account.</p><label class="ok"><input type="checkbox" id="t4">My drive is in</label></div></li>
+<li class="st one p5"><div><h2>Make a second copy</h2><p>Pick the one that fits you. Both is even better.</p><div class="ways"><div class="way"><span class="tg">No subscription needed</span><h3>Back up the PS5 to a USB drive</h3><img src="../../img/sv_menu.jpg" alt="Settings, System, System Software, Back Up and Restore" width="960" height="600" loading=lazy><ol class="do"><li class=old>Plug the drive into the back, or the front USB-C port.</li><li class=new>Plug it into the back. The front of your model only has the small USB-C ports.</li><li><kbd>Settings</kbd> › <kbd>System</kbd> › <kbd>System Software</kbd></li><li><kbd>Back Up and Restore</kbd> › <kbd>Back Up Your PS5</kbd></li><li>Choose what to copy and keep <kbd>Saved Data</kbd> ticked. Leaving games out makes the backup much smaller.</li><li>Look at the file size it shows, then press <kbd>Back Up</kbd></li></ol><p>The drive must be FAT32 or exFAT. The drive you play PS5 games from can’t be used for this.</p></div>
+<div class="way"><span class="tg pd">Paid: PlayStation Plus</span><h3>Turn on auto-sync</h3><ol class="do"><li><kbd>Settings</kbd> › <kbd>Saved Data and Game/App Settings</kbd></li><li><kbd>Saved Data (PS5)</kbd> › <kbd>Sync Saved Data</kbd></li><li><kbd>Auto-Sync Saved Data</kbd> › turn on <kbd>Enable Auto-Sync</kbd></li><li>Look down the list: each game has its own switch.</li><li>In <kbd>System</kbd> › <kbd>Power Saving</kbd> › <kbd>Features Available in Rest Mode</kbd>, keep <kbd>Stay Connected to the Internet</kbd> on.</li></ol></div></div><label class="ok"><input type="checkbox" id="t2">I have a second copy</label></div></li>
+<li class="st p4"><div><h2>Copy your saves</h2><p>No subscription needed. One game at a time.</p><ol class="do"><li><kbd>Settings</kbd> › <kbd>Application Saved Data Management</kbd></li><li><kbd>Saved Data in System Storage</kbd></li><li><kbd>Copy to USB Storage Device</kbd></li><li>Pick the game, tick the saves, press <kbd>Copy</kbd></li></ol><p>PlayStation Plus members can keep PS4 saves online too.</p><label class="ok"><input type="checkbox" id="t5">My saves are on the drive</label></div></li>
+<li class="st"><div><h2>Do it again before a repair</h2><p class="p4">A console can come back from a repair empty. Copy your saves first, then hand it over.</p><p class="p5">A console can come back from service empty. Sony’s US warranty says service can cause a loss of data, and its UK repair page says a returned PS5 will have been factory reset.</p><label class="ok"><input type="checkbox" id="t3">I’ll make a fresh copy first</label></div><img src="../../img/sv_box.jpg" alt="A console in a repair box" width="960" height="600" loading=lazy></li></ol>
+<div class="warn big"><h2>Know this before you restore</h2><ul><li class="p5"><b>Restoring wipes the console first.</b> Everything on it now is erased, then the backup goes in.</li><li class="p5"><b>Use the same account.</b> On another console, sign in with the account that made the backup.</li><li class="p4"><b>Use the same account.</b> On another PS4, sign in with the account that made the saves.</li><li class="p4"><b>One game at a time.</b> Copy each game you care about. The rest stays on the console only.</li><li class="p5"><b>Trophies are not in a USB backup.</b> Sync them with PlayStation Network before you start.</li><li class="p5"><b>Don’t switch it off halfway.</b> That can damage the data, the drive or the console.</li><li class="p5"><b>Games on an extra SSD or USB drive stay out.</b> They stay on that drive.</li></ul></div>
+<div class="end"><h2>Did this guide work for you?</h2><div class="go"><button class="b wh" data-work="saves-yes" data-say="Good. Send the guide to a friend who plays a lot.">Yes</button><button class="b ln" data-work="saves-no" data-say="Sorry. Check two things: the drive has to be FAT32 or exFAT, and it can’t be the one you play PS5 games from.">No</button></div><p class="after" role="status"></p></div>
+<div class="prose faq"><h2>Quick questions</h2><details open><summary>Are my saves gone if the PS5 breaks?</summary><p>They can be, if that console holds the only copy. A console can also come back from service empty.</p></details><details><summary>Can I copy PS5 saves to USB one by one?</summary><p>No, on a PS5 the USB way is a backup of the console, where you choose what goes in. On a PS4 you can copy saves game by game.</p></details><details><summary>Do trophies come with a USB backup?</summary><p>No. Sync them with PlayStation Network before you start.</p></details></div>
+<div class="prose"><h2>Where this comes from</h2><p><a href="https://www.playstation.com/en-us/support/hardware/back-up-ps5-data-USB/" target="_blank" rel="noopener">Sony: back up PS5 data to USB</a><br><a href="https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/" target="_blank" rel="noopener">Sony: cloud saves on PS5</a><br><a href="https://www.playstation.com/en-us/support/hardware/ps5-usb-ports-guide/" target="_blank" rel="noopener">Sony: PS5 USB ports</a><br><a href="https://www.playstation.com/en-us/support/hardware/ps4-manage-storage-space/" target="_blank" rel="noopener">Sony: PS4 storage</a><br><a href="https://www.playstation.com/en-us/legal/warranties/ps5/" target="_blank" rel="noopener">Sony: US warranty</a></p><p>We haven’t tested a restore ourselves. A menu looks different? <a href="mailto:voxelbrief.business@gmail.com?subject=Mistake%20in%20the%20saves%20guide">Tell us</a> at voxelbrief.business@gmail.com and we will put it right.</p></div></div>
+<aside class="side"><div class="box"><h3>The short version</h3><ol><li class="p5">Check one game’s sync status</li><li class="p5">USB backup, or auto-sync with PS Plus</li><li class="p4">USB drive in, FAT32 or exFAT</li><li class="p4">Copy the saves, game by game</li><li>Fresh copy before every repair</li></ol><button class="b noprint" data-print>Save as PDF</button><button class="b ln noprint" data-share>Copy the link</button></div>
+<div class="box noprint"><h3>What else can go wrong?</h3><a class="yt" data-v="BtUD2kGpwxM" href="https://www.youtube.com/watch?v=BtUD2kGpwxM" target="_blank" rel="noopener"><span class="im"><img src="../../img/console.jpg" alt="" width="720" height="540" loading=lazy><span class="play"></span></span><b>Is your PS5 dying? 3 fears, checked</b><small>Plays here, from YouTube</small></a></div></aside></div></main>
+<footer class="foot"><div class="w"><div class="cols"><div><b>Voxelbrief</b><p style="max-width:32ch">Console problems, opened up in 3D and explained in plain words.</p></div>
+<div><b>Fix it</b><a href="../../guides/ps5-no-signal/">PS5 no signal</a><a href="../../blog/clean-ps5-dust-vacuum/">Clean a PS5</a><a href="../../guides/ps5-saves/">Keep your saves</a><a href="../../guides/which-ps5/">Which PS5 do I have</a><a href="../../#ask">Ask Mike</a></div>
+<div><b>Watch</b><a href="https://www.youtube.com/@voxelbrief" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/voxelbrief/" target="_blank" rel="noopener">Instagram</a></div>
+<div><b>Voxelbrief</b><a href="../../#about">About</a><a href="../../#work">Work with us</a><a href="mailto:voxelbrief.business@gmail.com">Contact</a></div></div>
+<small>Not affiliated with Sony or Microsoft. PlayStation, PS5, PS4 and Xbox belong to their owners. Some pictures use the model “PS5” by rtql8d (CC BY), changed by us. We set no cookies. A video loads from YouTube only when you press play. If you vote, only a total is counted.</small></div><div class="word" aria-hidden="true">voxelbrief</div></footer>
 
-<div class="step p5"><h2>1. Check one game</h2>
-<p>Start with the game you'd hate to lose.</p>
-<ol><li>On the home screen, highlight the game.</li><li>Press the <kbd>Options</kbd> button on your controller.</li><li>Choose <kbd>Check Sync Status of Saved Data</kbd></li></ol>
-<p class="note">Not synced, or no PlayStation Plus? Then this console may hold the only copy.</p>
-<label class="done"><input type="checkbox" id="t1">I checked my game</label></div>
-
-<div class="step p4"><h2>1. Plug in a USB drive</h2>
-<p>It has to be formatted as FAT32 or exFAT. Stay signed in to your account.</p>
-<label class="done"><input type="checkbox" id="t4">My drive is in</label></div>
-
-<div class="step p5"><h2>2. Make a second copy</h2>
-<p>Pick the one that fits you. Both is even better.</p>
-<div class="way free"><span class="tag">No subscription needed</span><h3>Back up the PS5 to a USB drive</h3>
-<ol><li class="old">Plug the drive into the back, or the front USB-C port.</li><li class="new">Plug it into the back. The front of your model only has the small USB-C ports.</li><li><kbd>Settings</kbd> &rsaquo; <kbd>System</kbd> &rsaquo; <kbd>System Software</kbd></li><li><kbd>Back Up and Restore</kbd> &rsaquo; <kbd>Back Up Your PS5</kbd></li><li>Choose what to copy and keep <kbd>Saved Data</kbd> ticked. Leaving games out makes the backup much smaller.</li><li>Look at the file size it shows, then press <kbd>Back Up</kbd></li></ol>
-<p class="note" style="padding-bottom:12px">The drive must be FAT32 or exFAT. The drive you play PS5 games from can't be used for this.</p></div>
-<div class="way"><span class="tag">Paid: PlayStation Plus</span><h3>Turn on auto-sync</h3>
-<ol><li><kbd>Settings</kbd> &rsaquo; <kbd>Saved Data and Game/App Settings</kbd></li><li><kbd>Saved Data (PS5)</kbd> &rsaquo; <kbd>Sync Saved Data</kbd></li><li><kbd>Auto-Sync Saved Data</kbd> &rsaquo; turn on <kbd>Enable Auto-Sync</kbd></li><li>Look down the list: each game has its own switch.</li><li>In <kbd>System</kbd> &rsaquo; <kbd>Power Saving</kbd> &rsaquo; <kbd>Features Available in Rest Mode</kbd>, keep <kbd>Stay Connected to the Internet</kbd> on.</li></ol></div>
-<label class="done"><input type="checkbox" id="t2">I have a second copy</label></div>
-
-<div class="step p4"><h2>2. Copy your saves</h2>
-<div class="way free"><span class="tag">No subscription needed</span><h3>Saves to USB, one game at a time</h3>
-<ol><li><kbd>Settings</kbd> &rsaquo; <kbd>Application Saved Data Management</kbd></li><li><kbd>Saved Data in System Storage</kbd></li><li><kbd>Copy to USB Storage Device</kbd></li><li>Pick the game, tick the saves, press <kbd>Copy</kbd></li></ol></div>
-<p class="note">PlayStation Plus members can keep PS4 saves online too.</p>
-<label class="done"><input type="checkbox" id="t5">My saves are on the drive</label></div>
-
-<div class="step"><h2>3. Do it again before a repair</h2>
-<p class="p4">A console can come back from a repair empty. Copy your saves first, then hand it over.</p>
-<p class="p5">A console can come back from service empty. Sony's US warranty says service can cause a loss of data, and its UK repair page says a returned PS5 will have been factory reset.</p>
-<label class="done"><input type="checkbox" id="t3">I'll make a fresh copy first</label></div>
-</main>
-
-<div class="warn"><div class="in"><h2><span class="p5">Know this before you restore</span><span class="p4">Good to know</span></h2>
-<ul>
-<li class="p5"><b>Restoring wipes the console first.</b>Everything on it now is erased, then the backup goes in.</li>
-<li class="p5"><b>Use the same account.</b>On another console, sign in with the account that made the backup.</li>
-<li class="p4"><b>Use the same account.</b>On another PS4, sign in with the account that made the saves.</li>
-<li class="p4"><b>One game at a time.</b>Copy each game you care about. The rest stays on the console only.</li>
-<li class="p5"><b>Trophies are not in a USB backup.</b>Sync them with PlayStation Network before you start.</li>
-<li class="p5"><b>Don't switch it off halfway.</b>That can damage the data, the drive or the console.</li>
-<li class="p5"><b>Games on an extra SSD or USB drive stay out.</b>They stay on that drive.</li>
-</ul></div></div>
-
-<div class="in">
-<section id="worked"><div class="vote"><h2 class="pick" id="vq">Did this guide work for you?</h2>
-<div class="two" role="group" aria-labelledby="vq"><button id="vy" aria-pressed="false">Yes</button><button id="vn" aria-pressed="false">No</button></div>
-<div role="status"><p class="note" id="thx" hidden>Thanks. Send the guide to a friend who plays a lot.</p>
-<div id="no" hidden><p class="note">Sorry about that. Check these two first:</p>
-<ul><li><b>The drive isn't accepted.</b> It has to be FAT32 or exFAT.</li><li class="p5"><b>It's the drive you play PS5 games from.</b> That one can't hold a backup, use another.</li><li class="p4"><b>You're on another account.</b> Sign in with the one that made the saves.</li></ul><p class="note">Still stuck? <a href="#ask">Ask us below</a>.</p></div></div>
-<p class="count" id="cnt" hidden><b id="cy"></b><span>players said yes</span></p></div></section>
-<!-- Real comments only: checked, handle and platform, no photo. Stays hidden while the list is empty. -->
-<section id="players" hidden><h2 class="pick">Players say</h2><ul class="say"></ul></section>
-<section><h2 class="pick">What else is wrong?</h2>
-<p class="note">Pick the problem, watch the fix in 3D.</p>
-<div class="shelf">
-<a href="https://www.youtube.com/watch?v=7wcDkJ484_E"><img src="fix/dust.jpg" alt="" width="300" height="533" loading="lazy">PS5 full of dust</a>
-<a href="https://www.youtube.com/watch?v=yYK0EbSRt2A"><img src="fix/open.jpg" alt="" width="300" height="533" loading="lazy">Open a PS5 without breaking it</a>
-<a href="https://www.youtube.com/watch?v=FJQzsRcXDL0"><img src="fix/slim.jpg" alt="" width="300" height="533" loading="lazy">Dust inside a PS5 Slim</a>
-<a href="https://www.youtube.com/watch?v=nyHmOKw0A7o"><img src="fix/xbox.jpg" alt="" width="300" height="533" loading="lazy">Xbox shutting off</a>
-</div>
-<a class="cta alt" href="https://vid.site/voxelbrief">See all guides and fixes</a></section>
-<section id="ask"><div class="ask" style="margin-top:0"><h2 class="pick">Stuck? Ask the other players</h2>
-<p style="margin:8px 0 0">Write your question under our video. Other console owners read it too, and so do we.</p>
-<a class="cta" id="askb" href="https://www.youtube.com/watch?v=BtUD2kGpwxM">Ask in the comments</a>
-<p class="note">Opens YouTube. Please don't post your account name, email or serial number.</p></div></section>
-<section id="desk" hidden><h2 class="pick">Need a drive for this?</h2>
-<a class="cta alt" href="#">See what's on Mike's Desk</a>
-<p class="note">It opens our guides page. Some links there are affiliate links: if you buy, Voxelbrief may earn a commission, at no extra cost to you.</p></section>
-<section><h2 class="pick">Know someone with 200 hours in one game?</h2>
-<button class="cta" id="share">Copy this guide's link</button>
-</section>
-<footer><p><b>Where the steps come from:</b> Sony's support pages on <a href="https://www.playstation.com/en-us/support/hardware/back-up-ps5-data-USB/">PS5 backups</a>, <a href="https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/">cloud saves</a>, <a href="https://www.playstation.com/en-us/support/hardware/ps5-usb-ports-guide/">USB ports</a> and <a href="https://www.playstation.com/en-us/support/hardware/ps4-manage-storage-space/">PS4 storage</a>, and its <a href="https://www.playstation.com/en-us/legal/warranties/ps5/">US warranty</a>. We haven't tested a restore ourselves. A menu looks different? <a href="#ask">Tell us</a> and we'll fix the guide.</p>
-<p>Yes and No votes are only added up by a free outside counter. We ask for no name and no email.</p>
-<p>Written December 29, 2026. Mike is a 3D character we made. Voxelbrief is not affiliated with Sony.</p></footer>
-</div>
-<script>{
-/* Settings: change addresses here. ask = video whose comments take the questions (the guide's own Short once it is out). */
-const V={site:'voxelbrief1-gif.github.io',ask:'https://www.youtube.com/watch?v=BtUD2kGpwxM',count:'https://abacus.jasoncameron.dev',space:'voxelbrief-guides',key:'ps5-saves',from:10,say:[]};
-const d=document,$=i=>d.getElementById(i),B=[...d.querySelectorAll('.seg button')],T=[...d.querySelectorAll('input')];
-let S={};try{S=JSON.parse(localStorage.getItem('vb-ps5-saves')||'{}')}catch{}
-const draw=()=>{const c=d.body.dataset.c,p4=c=='ps4',two=$(p4?'t5':'t2').checked;
- B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==c));
- $('c1').textContent=$('hc').textContent=p4?'PS4':'PS5';$('c2').classList.toggle('on',two);
- $('state').textContent=two?'Copies of your saves: 2':'Copies of your saves: 1 for sure';
- try{localStorage.setItem('vb-ps5-saves',JSON.stringify({c,t:T.filter(x=>x.checked).map(x=>x.id)}))}catch{}};
-if(['ps5','slim','pro','ps4'].includes(S.c))d.body.dataset.c=S.c;
-(S.t||[]).forEach(i=>{if($(i))$(i).checked=true});
-B.forEach(b=>b.onclick=()=>{d.body.dataset.c=b.dataset.k;draw()});T.forEach(t=>t.onchange=draw);
-$('share').onclick=async e=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);e.target.textContent='Link copied'}catch{e.target.textContent=u}};
-draw();
-/* vote: one per device, the number shows from 10 real Yes votes on */
-$('askb').href=V.ask;
-if(location.search=='?test'){V.key+='-test';V.from=1} /* our own test votes go to a separate counter */
-const live=location.hostname==V.site,api=(a,k)=>live?fetch(`${V.count}/${a}/${V.space}/${V.key}-${k}`,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
-const num=j=>{if(j&&j.value>=V.from){$('cy').textContent=j.value.toLocaleString('en-US');$('cnt').hidden=false}};
-let v=null;try{v=localStorage.getItem('vb-vote-'+V.key)}catch{}
-const show=()=>{$('vy').setAttribute('aria-pressed',v=='yes');$('vn').setAttribute('aria-pressed',v=='no');$('vy').disabled=$('vn').disabled=!!v;$('thx').hidden=v!='yes';$('no').hidden=v!='no'};
-const cast=k=>{if(v)return;v=k;try{localStorage.setItem('vb-vote-'+V.key,k)}catch{};show();api('hit',k).then(j=>{if(k=='yes')num(j)})};
-$('vy').onclick=()=>cast('yes');$('vn').onclick=()=>cast('no');show();api('get','yes').then(num);
-/* players say */
-if(V.say.length){V.say.forEach(([t,who,where])=>{const l=d.createElement('li'),q=d.createElement('q'),s=d.createElement('span');q.textContent=t;s.textContent=who+' on '+where;l.append(q,s);d.querySelector('.say').append(l)});$('players').hidden=false}
-}</script>
+<script>window.VB={"img": "../../img/", "fix": [{"t": "PS5 says No Signal: 6 checks", "c": ["ps5", "slim", "pro"], "k": "no signal hdmi black screen picture tv blank display cable", "u": "../../guides/ps5-no-signal/", "kind": "Guide", "i": "tv", "v": ""}, {"t": "Clean the dust out, and is a vacuum safe?", "c": ["ps5", "slim", "pro"], "k": "dust clean vacuum hot overheat loud fan noise dirty", "u": "../../blog/clean-ps5-dust-vacuum/", "kind": "Article", "i": "vac", "v": ""}, {"t": "PS5 save data: make a second copy", "c": ["ps5", "slim", "pro", "ps4"], "k": "save saves data backup lost usb cloud dies", "u": "../../guides/ps5-saves/", "kind": "Guide", "i": "console", "v": ""}, {"t": "Which PS5 do I have? 3 questions", "c": ["ps5", "slim", "pro"], "k": "which model version slim pro digital disc number cfi difference", "u": "../../guides/which-ps5/", "kind": "Guide", "i": "c_slim", "v": ""}, {"t": "The 2 dust holes in the first PS5", "c": ["ps5"], "k": "dust holes hot overheat clean loud fan", "u": "https://www.youtube.com/watch?v=7wcDkJ484_E", "kind": "Video", "i": "dust", "v": "2.2M views"}, {"t": "Where the dust sits in a PS5 Slim", "c": ["slim"], "k": "dust clean fan hot loud overheat digital", "u": "https://www.youtube.com/watch?v=FJQzsRcXDL0", "kind": "Video", "i": "slim", "v": "1.1M views"}, {"t": "Open the first PS5 without breaking it", "c": ["ps5"], "k": "open cover plate remove stuck side panel", "u": "https://www.youtube.com/watch?v=yYK0EbSRt2A", "kind": "Video", "i": "open", "v": "392K views"}, {"t": "Open a PS5 Slim without breaking it", "c": ["slim"], "k": "open cover plate remove stuck clips", "u": "https://www.youtube.com/watch?v=EnXKA1fJBGs", "kind": "Video", "i": "openslim", "v": ""}, {"t": "Clean the lines of a PS5 Pro", "c": ["pro"], "k": "dust clean hot open cover loud", "u": "https://www.youtube.com/watch?v=ke17H6eOm3E", "kind": "Video", "i": "pro", "v": "101K views"}, {"t": "Your PS4 sounds like a jet", "c": ["ps4"], "k": "loud fan noise jet dust hot clean", "u": "https://www.youtube.com/watch?v=Brnx-MduwPw", "kind": "Video", "i": "ps4", "v": ""}, {"t": "Xbox Series X keeps shutting off: look underneath", "c": ["xbox"], "k": "shuts off hot dust vents turns itself off", "u": "https://www.youtube.com/watch?v=nyHmOKw0A7o", "kind": "Video", "i": "xbox", "v": ""}, {"t": "What is slowly killing your PS5 controller", "c": ["pad"], "k": "controller stick drift battery moves by itself pad dualsense", "u": "https://www.youtube.com/watch?v=EakIFBiVyw8", "kind": "Video", "i": "pad", "v": ""}], "ps": {"m": {"ps5": {"n": "First PS5", "i": "c_ps5", "no": "CFI-1", "c": "Slides off. Lift one corner a little, then slide.", "d": "Two dust holes under the cover on the logo side.", "dv": "7wcDkJ484_E", "ov": "yYK0EbSRt2A"}, "slim": {"n": "PS5 Slim", "i": "c_slim", "no": "CFI-2", "c": "Four panels. They lift off from the front edge.", "d": "On the fan, right under the small top cover.", "dv": "FJQzsRcXDL0", "ov": "EnXKA1fJBGs"}, "pro": {"n": "PS5 Pro", "i": "c_pro", "no": "CFI-7", "c": "Lifts off from the front edge.", "d": "A dust catcher under the big cover, on the logo side.", "dv": "ke17H6eOm3E", "ov": "ke17H6eOm3E"}}, "u": {"signal": "../../guides/ps5-no-signal/", "dust": "../../blog/clean-ps5-dust-vacuum/", "saves": "../../guides/ps5-saves/"}}, "vid": {"7wcDkJ484_E": {"t": "The 2 dust holes in the first PS5", "s": 1, "i": "dust"}, "FJQzsRcXDL0": {"t": "Dust in a PS5 Slim", "s": 1, "i": "slim"}, "ke17H6eOm3E": {"t": "Inside the PS5 Pro", "s": 1, "i": "pro"}, "yYK0EbSRt2A": {"t": "Open the first PS5", "s": 1, "i": "open"}, "EnXKA1fJBGs": {"t": "Open a PS5 Slim", "s": 1, "i": "openslim"}, "Tg1xOip1Uo4": {"t": "Where the dust hides in every PS5", "s": 0, "i": "h_dust"}, "BtUD2kGpwxM": {"t": "Is your PS5 dying? 3 fears, checked", "s": 0, "i": "console"}, "V2sa8xly-_M": {"t": "PS5 says No Signal? Mike had it too", "s": 1, "i": "tv"}}, "ask": [{"c": ["ps5", "slim", "pro"], "q": "My TV says No Signal. What do I check first?", "k": "no signal hdmi black screen picture blank tv", "a": "Start with the HDMI cable: push it in firmly at both ends, then try another cable and another HDMI port on the TV. After that, check that the TV is set to that same port.", "l": [["All 6 checks, in order", "../../guides/ps5-no-signal/"]], "s": "Sony's picture and sound page"}, {"c": ["ps5", "slim", "pro"], "q": "Can I use a vacuum on my PS5?", "k": "vacuum hoover clean safe", "a": "Yes. Sony's own support page says to use a low-powered vacuum. Unplug the console first, and rest one finger on the fan so it can't spin.", "l": [["Read the cleaning article", "../../blog/clean-ps5-dust-vacuum/"]], "s": "Sony's fan noise page"}, {"c": ["ps5"], "q": "How do I take the cover off?", "k": "open cover panel plate remove take off", "a": "On the first PS5 you don't pull, you slide. Unplug it, let it cool, lay it down with the logo up, lift that corner a little, then slide the cover away from the logo.", "l": [["Watch: open the first PS5", "https://www.youtube.com/watch?v=yYK0EbSRt2A"]], "s": "Sony's covers page, iFixit"}, {"c": ["ps5"], "q": "Where are the two dust holes?", "k": "dust holes where", "a": "They are on the first PS5 from 2020, hidden under its cover. The Slim doesn't have them, and the Pro has a dust catcher of its own.", "l": [["Watch: the 2 dust holes", "https://www.youtube.com/watch?v=7wcDkJ484_E"]], "s": "iFixit teardown guide"}, {"c": ["slim"], "q": "How do I open a PS5 Slim?", "k": "open cover panel plate remove stuck off", "a": "Go for the front edge. Unplug it, let it cool, then lift the front until the clips pop. The back only sits on hooks, and the loud pop is normal.", "l": [["Watch: open a PS5 Slim", "https://www.youtube.com/watch?v=EnXKA1fJBGs"]], "s": "Sony's covers page"}, {"c": ["slim"], "q": "Does the Slim have the dust holes too?", "k": "dust holes clean where fan digital", "a": "No. On the Slim the fan sits right under the small top cover, with or without a disc drive. That is where the dust collects.", "l": [["Watch: dust in the Slim", "https://www.youtube.com/watch?v=FJQzsRcXDL0"]], "s": "Sony's Slim safety guide"}, {"c": ["pro"], "q": "How do I open a PS5 Pro?", "k": "open cover panel plate remove off", "a": "Unplug it and let it cool. Lay it flat with the logo up and lift the big cover by its front edge. The loud pop is normal.", "l": [["Watch: the PS5 Pro", "https://www.youtube.com/watch?v=ke17H6eOm3E"]], "s": "Sony's Pro safety guide, iFixit"}, {"c": ["pro"], "q": "Where does dust go in the Pro?", "k": "dust catcher clean holes", "a": "The Pro has a dust catcher under the big cover, on the logo side. Vacuum it on low power with the console unplugged.", "l": [["Watch: the PS5 Pro", "https://www.youtube.com/watch?v=ke17H6eOm3E"]], "s": "PlayStation Blog, Sony's Pro safety guide"}, {"c": ["ps5", "slim", "pro"], "q": "It still gets hot after cleaning. Why?", "k": "hot overheat heat still warm", "a": "Two free checks. Push the covers until they click, with the console unplugged, because Sony says a PS5 can overheat when they aren't on right. Then leave 4 inches of space on every side.", "l": [], "s": "Sony's safety guides"}, {"c": ["ps5", "slim", "pro"], "q": "Is it bad to stand it upright?", "k": "stand upright vertical flat horizontal lay", "a": "Sony says the cooling is the same standing or flat. Some repairers still prefer flat, but nobody has proven that standing kills a PS5.", "l": [], "s": "Sony, repair shops we read"}, {"c": ["ps5", "slim", "pro"], "q": "Can I lose my saves if it breaks?", "k": "save saves data lost backup", "a": "Yes, if they exist only on that console. With PS Plus, turn on auto-sync for saved data. Without it, back up the whole PS5 to a USB drive.", "l": [["Free checklist", "../../guides/ps5-saves/"]], "s": "Sony's backup and cloud pages"}, {"c": ["ps5", "slim", "pro"], "q": "Which PS5 do I have?", "k": "which model version number difference identify", "a": "Look at the big side. One smooth cover is the first PS5, one thin line is the Slim, three black lines are the Pro.", "l": [["Check yours in 3 questions", "../../guides/which-ps5/"]], "s": "PlayStation Blog, Sony's covers page"}, {"c": ["pad", "ps5", "slim", "pro"], "q": "My stick moves by itself. What now?", "k": "drift stick moves itself own", "a": "Try the free reset first. PS5 off, cable out, hold the tiny button by the Sony logo on the back of the controller for 5 seconds, cable back in, press PS.", "l": [["Watch: your PS5 controller", "https://www.youtube.com/watch?v=EakIFBiVyw8"]], "s": "Sony's DualSense page"}, {"c": ["pad"], "q": "My controller won't connect.", "k": "connect pair sync bluetooth", "a": "Turn the PS5 off, pull the cable, hold the tiny button by the Sony logo on the back for 5 seconds. Then plug it in and press PS. Use a cable that carries data, not a charge-only one.", "l": [], "s": "Sony's DualSense page"}, {"c": ["ps4"], "q": "My PS4 sounds like a jet.", "k": "loud jet noise fan dust clean hot", "a": "Turn it off, wait until the light is out and pull the plug. Then vacuum the side gap and the back vents on low power. That is in Sony's own guides.", "l": [["Watch: the loud PS4", "https://www.youtube.com/watch?v=Brnx-MduwPw"]], "s": "Sony's PS4 safety guides"}, {"c": ["ps4"], "q": "It blinks blue and won't start.", "k": "blue light blink start turn on", "a": "Sony's first step: unplug it, wait 3 full minutes, plug it back in and turn it on.", "l": [], "s": "Sony's power light page"}, {"c": ["xbox"], "q": "My Series X keeps shutting off.", "k": "shut off turns off hot dust vents", "a": "Often it's heat. Turn it off, wait at least an hour and give it clear space all around. Then check that the vents are clean, the ones underneath too.", "l": [["Watch: look underneath", "https://www.youtube.com/watch?v=nyHmOKw0A7o"]], "s": "iFixit troubleshooting page"}]};</script><script src="../../assets/site.js"></script>
 </body></html>

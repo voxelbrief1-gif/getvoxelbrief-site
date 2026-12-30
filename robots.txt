@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://getvoxelbrief.com/sitemap.xml
