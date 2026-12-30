@@ -75,6 +75,9 @@ const H=$('#wh');if(H){const P=DATA.ps,Q=$$('#wh .wq'),W=$('#wr'),bk=$('#wb');le
   const b=link(u,t);b.className='b or';if(a[3]!='open')l.append(g,b);else l.append(g);
   x.append(film(a[3]=='open'?m.ov:a[3]=='dust'?m.dv:'BtUD2kGpwxM'));W.append(l,x);show(3)};
  Q.forEach((q,i)=>q.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{a[i+1]=b.dataset.a;i<2?show(i+1):done()}));bk.onclick=()=>{a={};show(0)}}
+/* which one to buy: 3 questions, one pick */
+const Y=$('#pk');if(Y){const Q=$$('#pk .wq'),W=$$('#pk .wr'),bk=$('#pk .bk');let a=[];const show=(n,k)=>{Q.forEach((q,i)=>q.hidden=i!=n);W.forEach(w=>w.hidden=w.dataset.r!=k);bk.hidden=!n;if(n)Y.scrollIntoView({block:'nearest'})};
+ Q.forEach((q,i)=>q.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{a[i]=b.dataset.a;const k=a.slice(0,i+1).join('-');W.some(w=>w.dataset.r==k)?show(9,k):show(i+1)}));bk.onclick=()=>{a=[];show(0)}}
 /* saves guide: your console */
 const PK=$$('#pickc button');if(PK.length){const set=k=>{d.body.dataset.c=k;PK.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));$('#hc').textContent=k=='ps4'?'PS4':'PS5';keep('vb-console',k)};PK.forEach(b=>b.onclick=()=>set(b.dataset.k));const o=keep('vb-console');if(PK.some(b=>b.dataset.k==o))set(o)}
 /* draft marks */
