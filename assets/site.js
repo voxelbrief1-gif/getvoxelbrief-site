@@ -11,7 +11,7 @@ const mb=$('.mb'),mn=$('.menu');if(mb)mb.onclick=()=>mb.setAttribute('aria-expan
 $$('.menu a').forEach(a=>a.addEventListener('click',()=>mn.classList.remove('on')));
 const dd=$('.dd');if(dd){d.addEventListener('click',e=>{if(!dd.contains(e.target))dd.open=false});d.addEventListener('keydown',e=>{if(e.key=='Escape'&&dd.open){dd.open=false;dd.firstElementChild.focus()}})}
 /* console filter on the gear and videos pages */
-$$('.flt').forEach(f=>{const B=[...f.children];B.forEach(b=>b.onclick=()=>{const k=b.dataset.k;B.forEach(x=>x.setAttribute('aria-pressed',x==b));$$(f.dataset.f).forEach(c=>c.hidden=!!k&&!c.dataset.c.split(' ').includes(k))})});
+$$('.flt').forEach(f=>{const B=[...f.children];B.forEach(b=>b.onclick=()=>{const k=b.dataset.k;B.forEach(x=>x.setAttribute('aria-pressed',x==b));$$(f.dataset.f).forEach(c=>c.hidden=!!k&&!c.dataset.c.split(' ').includes(k));$$('.free').forEach(g=>{g.previousElementSibling.hidden=g.hidden=[...g.children].every(c=>c.hidden)})})});
 /* sliding banner */
 const T=$('#track');if(T){
  const S=[...T.children],D=$$('.ctl .d'),pz=$('.pz');let n=0,run=!still,tm;
