@@ -329,3 +329,4 @@ input[type=checkbox]{appearance:none;width:26px;height:26px;border:2px solid #5a
 .pd .spc{padding:30px 70px}.pd .spc dl{font-size:17px}.pd .spc h3{font-size:28px}
 .hpf{margin:0}.gearh .hpf img{background:#1b1b1d;object-fit:contain;aspect-ratio:4/3}.hpf figcaption{font-size:13px;color:#cbd6ec;padding-top:8px}
 @media(max-width:720px){.spc,.pd .spc{padding:22px 54px}.spc dl,.pd .spc dl{font-size:14px}.pd .spc h3{font-size:22px}}
+.gc .gt2 figcaption{min-height:47px}.gal .ar{top:calc((100% - 47px)/2 - 22px)}
