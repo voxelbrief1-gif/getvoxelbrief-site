@@ -1,4 +1,4 @@
-/* Voxelbrief site. No cookies; visits are counted as totals by GoatCounter. A YouTube video loads only after a press on it. */
+/* Voxelbrief site. Visits are counted by GoatCounter and Google Analytics. A YouTube video loads only after a press on it. */
 {
 const V={site:'getvoxelbrief.com',count:'https://abacus.jasoncameron.dev',space:'voxelbrief-site',send:''}; /* send = address of our private question list; empty = not connected yet */
 const d=document,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)],el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
