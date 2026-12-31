@@ -74,6 +74,8 @@ const play=a=>{tell('play-'+a.dataset.v,a.querySelector('b').textContent);const 
 const film=k=>{const v=DATA.vid[k],a=link('https://www.youtube.com/watch?v='+k,''),m=el('span','im'),i=el('img');a.className='yt'+(v.s?' up':'');a.dataset.v=k;i.src=DATA.img+v.i+'.jpg';i.alt='';m.append(i,el('span','play'));a.append(m,el('b','',v.t),el('small','','Plays here, from YouTube'));return a};
 $$('.yt[data-late]').forEach(a=>{if(Date.now()>Date.parse(a.dataset.from)){a.replaceWith(film(a.dataset.late));$$('[data-before]').forEach(x=>x.remove())}});
 d.addEventListener('click',e=>{const a=e.target.closest('.yt');if(a&&!a.classList.contains('on')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();play(a)}});
+/* care kit: one press per device, counted */
+$$('[data-want]').forEach(b=>{const m=b.parentNode.querySelector('.after'),done=()=>{b.disabled=true;m.textContent=b.dataset.want};if(keep('vb-kit'))done();b.addEventListener('click',()=>{tell('kit-want','Full kit, coming soon');keep('vb-kit','1');done()})});
 /* which PS5: 3 questions */
 const H=$('#wh');if(H){const P=DATA.ps,Q=$$('#wh .wq'),W=$('#wr'),bk=$('#wb');let a={};
  const show=n=>{Q.forEach((q,i)=>q.hidden=i!=n);W.hidden=n<3;bk.hidden=!n;if(n)H.scrollIntoView({block:'nearest'})};
