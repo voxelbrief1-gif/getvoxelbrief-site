@@ -321,3 +321,11 @@ input[type=checkbox]{appearance:none;width:26px;height:26px;border:2px solid #5a
 .gt2 figcaption{font-size:13px;color:var(--mut);padding:10px 20px 0}.pd .gt2 figcaption{font-size:14px;padding:10px 16px}.pd .gal{border-radius:18px;border:1px solid var(--line)}.pd .gal figure{border:0;border-radius:0}
 .gal button{position:absolute;border:0;cursor:pointer}.gal .ar{top:calc((100% - 34px)/2 - 22px);width:44px;height:44px;border-radius:50%;background:rgba(8,12,24,.72);color:#fff;font-size:22px;line-height:44px;padding:0}.gal .ar:hover{background:#080c18}.gal .ar[disabled]{opacity:.25;cursor:default}.gal .pv{left:10px}.gal .nx{right:10px}
 .gal .no2{position:absolute;right:12px;top:12px;background:rgba(8,12,24,.72);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:4px 10px}
+
+/* shop photos + specs slide */
+.gt2 img,.pd .gt2 figure img{aspect-ratio:1/1}.gt2 .of img{background:#1b1b1d}.gal .no2{pointer-events:none}
+.gt2 .sp{display:flex;flex-direction:column}.spc{flex:1;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;padding:26px 58px;background:radial-gradient(90% 90% at 100% 0,rgba(47,134,255,.28),rgba(47,134,255,0)),#0d1528}
+.spc h3{font-size:22px;margin:0 0 12px}.spc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 16px;font-size:15px;line-height:1.3}.spc dt,.spc dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}.spc dt{color:var(--mut)}.spc dd{font-weight:600;text-align:right}
+.pd .spc{padding:30px 70px}.pd .spc dl{font-size:17px}.pd .spc h3{font-size:28px}
+.hpf{margin:0}.gearh .hpf img{background:#1b1b1d;object-fit:contain;aspect-ratio:4/3}.hpf figcaption{font-size:13px;color:#cbd6ec;padding-top:8px}
+@media(max-width:720px){.spc,.pd .spc{padding:22px 54px}.spc dl,.pd .spc dl{font-size:14px}.pd .spc h3{font-size:22px}}

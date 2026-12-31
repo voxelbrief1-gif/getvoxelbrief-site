@@ -87,11 +87,12 @@ const PK=$$('#pickc button');if(PK.length){const set=k=>{d.body.dataset.c=k;PK.f
 /* draft marks */
 const N=$('#nb');if(N)N.onclick=()=>{N.textContent=d.body.classList.toggle('notes')?'Hide':'Kamai ki jagah dikhao'};
 $$('.gal').forEach(g=>{const t=g.firstElementChild;let P=null,X,N;const n=()=>t.children.length,at=()=>Math.round(t.scrollLeft/(t.clientWidth||1));
-const go=d=>t.scrollTo({left:(at()+d)*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const show=()=>{if(!P)return;const i=Math.min(at(),n()-1);[P,X,N].forEach(b=>b.hidden=n()<2);P.disabled=i<1;X.disabled=i>n()-2;N.textContent=(i+1)+' / '+n()};
+const go=d=>{ld(at()+d);ld(at()+d+1);t.scrollTo({left:(at()+d)*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const ld=i=>{const f=t.children[i],m=f&&f.querySelector('img[data-src]');if(m){m.src=m.dataset.src;m.removeAttribute('data-src')}};
+const show=()=>{if(!P)return;const i=Math.min(at(),n()-1);if(i){ld(i);ld(i+1)}[P,X,N].forEach(b=>b.hidden=n()<2);P.disabled=i<1;X.disabled=i>n()-2;N.textContent=(i+1)+' / '+n()};
 if(n()>1){const mk=(c,h,l,d)=>{const b=document.createElement('button');b.type='button';b.className='ar '+c;b.textContent=h;b.setAttribute('aria-label',l);b.onclick=()=>go(d);g.append(b);return b};
 P=mk('pv','\u2039','Picture before',-1);X=mk('nx','\u203a','Next picture',1);N=document.createElement('span');N.className='no2';N.setAttribute('aria-hidden','true');g.append(N);
-t.addEventListener('scroll',()=>requestAnimationFrame(show),{passive:true});t.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}});show()}
+t.addEventListener('pointerdown',()=>{ld(at()+1);ld(at()+2)},{passive:true});t.addEventListener('scroll',()=>requestAnimationFrame(show),{passive:true});t.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}});show()}
 const bad=i=>{if(n()>1&&i.closest('figure')){i.closest('figure').remove();show()}};
 [...t.querySelectorAll('.of img')].forEach(i=>{i.addEventListener('error',()=>bad(i));if(i.complete&&i.src&&!i.naturalWidth&&i.loading!='lazy')bad(i)})});
 }
