@@ -12,6 +12,10 @@ $$('.menu a').forEach(a=>a.addEventListener('click',()=>mn.classList.remove('on'
 const dd=$('.dd');if(dd){d.addEventListener('click',e=>{if(!dd.contains(e.target))dd.open=false});d.addEventListener('keydown',e=>{if(e.key=='Escape'&&dd.open){dd.open=false;dd.firstElementChild.focus()}})}
 /* console filter on the gear and videos pages */
 $$('.flt').forEach(f=>{const B=[...f.children];B.forEach(b=>b.onclick=()=>{const k=b.dataset.k;B.forEach(x=>x.setAttribute('aria-pressed',x==b));$$(f.dataset.f).forEach(c=>c.hidden=!!k&&!c.dataset.c.split(' ').includes(k));$$('.free').forEach(g=>{g.previousElementSibling.hidden=g.hidden=[...g.children].every(c=>c.hidden)})})});
+/* a console page: remember which one, on this device only */
+const CH=$('.ch');if(CH)keep('myc',(CH.className.match(/k-(\w+)/)||[])[1]||'');
+/* deals: hide what has ended, count the days */
+const DLS=$$('.dl');if(DLS.length){let on=0;DLS.forEach(x=>{const m=new Date(x.dataset.end)-Date.now();if(m<0){x.hidden=true;return}on++;const n=Math.ceil(m/864e5),s=x.querySelector('[data-left]');if(n<=14)s.textContent=n<2?' Last day.':` ${n} days left.`});$('#nd').hidden=!!on}
 /* sliding banner */
 const T=$('#track');if(T){
  const S=[...T.children],D=$$('.ctl .d'),pz=$('.pz');let n=0,run=!still,tm;
@@ -34,7 +38,8 @@ const R=$('#res');if(R){let c='';const B=$$('#fc button'),I=$('#fq');
   if(q)L=L.map(f=>[score(q,f.t+' '+f.k),f]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   R.textContent='';L.slice(0,c||q?6:3).forEach(f=>{const l=el('li'),a=link(f.u,''),i=el('img'),s=el('span','',f.t),m=el('small','',f.kind+(f.v?', '+f.v:''));i.src=DATA.img+f.i+'.jpg';i.alt='';s.append(m);a.append(i,s);l.append(a);R.append(l)});
   $('#fn').hidden=!!L.length};
- B.forEach(b=>b.onclick=()=>{c=c==b.dataset.k?'':b.dataset.k;B.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==c));draw()});
+ B.forEach(b=>b.onclick=()=>{c=c==b.dataset.k?'':b.dataset.k;keep('myc',c);B.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==c));draw()});
+ const k0=keep('myc');if(k0&&B.some(b=>b.dataset.k==k0)){c=k0;B.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==c));draw()}
  I.oninput=draw;$('#ff').onsubmit=e=>{e.preventDefault();draw()};
 }
 /* ask Mike: only answers we checked, no live A.I. */
