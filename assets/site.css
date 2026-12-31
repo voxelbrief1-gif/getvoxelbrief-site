@@ -214,8 +214,8 @@ input,textarea,select{font:400 16px/1.4 Archivo,Arial,sans-serif;color:var(--ink
 .cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.cmp img{width:100%;aspect-ratio:600/728;object-fit:cover;border-radius:var(--r)}.cmp h3{font-size:24px;margin-top:16px}.cmp dl{margin:0 0 12px}.cmp a{font-weight:700;padding:10px 0;display:inline-block;text-underline-offset:4px}
 /* video boxes */
 .yt{display:block;text-decoration:none;margin-top:14px}.yt .im{display:block;position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
-.yt img{width:100%;height:100%;object-fit:cover}.yt .play{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:64px;height:64px}.yt .play::after{border-left-width:20px;border-top-width:13px;border-bottom-width:13px;margin-left:6px}
-.yt.up .im,.yt.up iframe{aspect-ratio:9/14}.yt.up iframe{aspect-ratio:9/16}
+.yt img{width:100%;height:100%;object-fit:cover}.yt .play{left:auto;right:10px;top:auto;bottom:10px;transform:none;width:44px;height:44px}.yt .play::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+.yt.up .im,.yt.up iframe{aspect-ratio:9/16}.yt.up iframe{aspect-ratio:9/16}
 .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r);background:#000}
 .yt b{display:block;margin-top:10px;line-height:1.25}.yt small{color:var(--mut);font-size:15px}.yt.on small{display:none}
 .prose>.yt{margin-top:28px}.prose>.yt b{font-size:19px}
@@ -342,3 +342,5 @@ input[type=checkbox]{appearance:none;width:26px;height:26px;border:2px solid #5a
 @media(max-width:760px){.dl{grid-template-columns:1fr;gap:0}.dl img{height:190px;min-height:0}.dl>div{padding:20px 20px 24px}}
 
 .wantb{margin-top:24px}.wantb .b{min-height:52px}.wantb .after{margin-top:10px;font-size:15px}.kpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:900px}@media(max-width:640px){.kpg{grid-template-columns:1fr 1fr}.kpg img:last-child{display:none}}.qf{max-width:640px}.qf label{display:block;font-weight:700;margin-bottom:8px}.qf input{flex:1 1 260px;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#0d1528;font:inherit}
+
+.vg{margin-top:34px}.vg h2{font-size:26px}.vg:not(:has([data-c]:not([hidden]))){display:none}.vlist.vs{grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:24px 16px}.vlist{margin-top:14px}.vlist .yt{margin-top:0}.vlist .yt.up small{display:none}.box .yt.up,.side .yt.up{max-width:260px}

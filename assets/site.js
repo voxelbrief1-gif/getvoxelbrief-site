@@ -71,7 +71,7 @@ $$('[data-work]').forEach(b=>b.onclick=()=>{const p=b.closest('.end');p.querySel
 /* videos: the player comes in only when you press */
 const tell=(p,t)=>{try{window.goatcounter?.count?.({path:p,title:t,event:true})}catch{}};
 const play=a=>{tell('play-'+a.dataset.v,a.querySelector('b').textContent);const i=el('iframe');i.src=`https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1&playsinline=1&rel=0`;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';i.title=a.querySelector('b').textContent;a.querySelector('.im').replaceWith(i);a.classList.add('on');a.removeAttribute('href')};
-const film=k=>{const v=DATA.vid[k],a=link('https://www.youtube.com/watch?v='+k,''),m=el('span','im'),i=el('img');a.className='yt'+(v.s?' up':'');a.dataset.v=k;i.src=DATA.img+v.i+'.jpg';i.alt='';m.append(i,el('span','play'));a.append(m,el('b','',v.t),el('small','','Plays here, from YouTube'));return a};
+const film=k=>{const v=DATA.vid[k],a=link('https://www.youtube.com/watch?v='+k,''),m=el('span','im'),i=el('img');a.className='yt'+(v.s?' up':'');a.dataset.v=k;i.src=DATA.img+v.i+'.jpg';i.alt='Video: '+v.t;i.loading='lazy';m.append(i,el('span','play'));a.append(m,el('b','',v.t),el('small','','Plays here, from YouTube'));return a};
 $$('.yt[data-late]').forEach(a=>{if(Date.now()>Date.parse(a.dataset.from)){a.replaceWith(film(a.dataset.late));$$('[data-before]').forEach(x=>x.remove())}});
 d.addEventListener('click',e=>{const a=e.target.closest('.yt');if(a&&!a.classList.contains('on')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();play(a)}});
 /* care kit: one press per device, counted */
