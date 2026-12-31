@@ -76,6 +76,13 @@ $$('.yt[data-late]').forEach(a=>{if(Date.now()>Date.parse(a.dataset.from)){a.rep
 d.addEventListener('click',e=>{const a=e.target.closest('.yt');if(a&&!a.classList.contains('on')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();play(a)}});
 /* care kit: one press per device, counted */
 $$('[data-want]').forEach(b=>{const m=b.parentNode.querySelector('.after'),done=()=>{b.disabled=true;m.textContent=b.dataset.want};if(keep('vb-kit'))done();b.addEventListener('click',()=>{tell('kit-want','Full kit, coming soon');keep('vb-kit','1');done()})});
+/* free quick check by mail: sent to Kit, the answer shows on our page; if that fails, the plain form opens Kit's page */
+const QF=$('.qf');if(QF)QF.addEventListener('submit',async e=>{e.preventDefault();const m=QF.querySelector('.after'),b=QF.querySelector('button');b.disabled=true;m.textContent='Sending...';
+ try{const r=await fetch(QF.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(QF),credentials:'omit'}),j=await r.json();
+  if(j.status=='success'){tell('quick-check-send','Quick check asked for');m.textContent='Almost there. Open the mail from Voxelbrief and press the button in it to get your PDF. Nothing there? Look in spam.';return}
+  if(j.status=='quarantined'&&/^https:\/\/([\w-]+\.)*(kit|convertkit)\.com\//.test(j.url||'')){location.href=j.url;return}
+  m.textContent='That didn’t work. Is the address right?';b.disabled=false}
+ catch{m.textContent='';b.disabled=false;QF.submit()}});
 /* which PS5: 3 questions */
 const H=$('#wh');if(H){const P=DATA.ps,Q=$$('#wh .wq'),W=$('#wr'),bk=$('#wb');let a={};
  const show=n=>{Q.forEach((q,i)=>q.hidden=i!=n);W.hidden=n<3;bk.hidden=!n;if(n)H.scrollIntoView({block:'nearest'})};
