@@ -114,6 +114,7 @@ input,textarea,select{font:400 16px/1.4 Archivo,Arial,sans-serif;color:var(--ink
 .did{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:15px;margin-top:9px}
 .did button,.qs button{border:0;background:var(--s2);border-radius:10px;font:600 16px/1.25 Archivo,Arial,sans-serif;color:var(--ink);cursor:pointer;padding:11px 15px;min-height:44px;text-align:left}
 .did button[aria-pressed=true]{background:var(--ink);color:var(--dk)}
+.vt{margin-top:10px;font-size:14px;color:var(--mut,inherit)}.vt .ln{margin-top:6px}.vt button{border:0;background:var(--s2);border-radius:10px;font:600 16px/1.25 Archivo,Arial,sans-serif;color:var(--ink);cursor:pointer;padding:11px 15px;min-height:44px}.vt{display:grid;gap:6px;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px}.vt small{opacity:.8}.vt .ln{margin-top:0}.vt button[aria-pressed=true]{background:var(--ink);color:var(--dk)}.vt input{font:16px Archivo,Arial,sans-serif;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit}.vt .sendrq{background:#ff7a1a;color:#111;justify-self:start}
 .qs{display:grid;gap:7px}.qs button:hover{background:var(--s3)}
 .askf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .send{border-top:1px solid var(--line);padding-top:14px}
