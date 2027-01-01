@@ -1,6 +1,6 @@
 /* Voxelbrief site. Visits are counted by GoatCounter and Google Analytics. A YouTube video loads only after a press on it. */
 {
-const V={site:'getvoxelbrief.com',count:'https://abacus.jasoncameron.dev',space:'voxelbrief-site',send:''}; /* send = address of our private question list; empty = not connected yet */
+const V={site:'getvoxelbrief.com',count:'https://abacus.jasoncameron.dev',space:'voxelbrief-site',send:'',mike:'https://ask-mike.voxelbrief.workers.dev'}; /* send = address of our private question list; empty = not connected yet */
 const d=document,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)],el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const hit=k=>location.hostname==V.site&&fetch(`${V.count}/hit/${V.space}/${k}`,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
@@ -42,18 +42,32 @@ const R=$('#res');if(R){let c='';const B=$$('#fc button'),I=$('#fq');
  const k0=keep('myc');if(k0&&B.some(b=>b.dataset.k==k0)){c=k0;B.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==c));draw()}
  I.oninput=draw;$('#ff').onsubmit=e=>{e.preventDefault();draw()};
 }
-/* ask Mike: only answers we checked, no live A.I. */
+/* ask Mike: our checked answers first; anything else goes to a web search (A.I., 18+, answer with sources) */
 const Q=$('#qs');if(Q){let c='ps5',more=false;const B=$$('#ac button'),L=$('#log');
  const mike=(...k)=>{const r=el('div','mk'),i=el('img'),b=el('div','bub');i.src=DATA.img+'mike_face.jpg';i.alt='Mike';b.append(...k);const w=el('div');w.append(b);r.append(i,w);L.append(r);return[b,w]};
  const say=(q,a,near)=>{L.textContent='';L.append(el('div','me',q));
   if(!a){const F=$('.send'),b=F?el('button','','Send it to Mike'):link($('.nof a').href,'Ask under our video');if(F)b.onclick=()=>{F.open=true;$('#sq').value=q.slice(0,200);$('#sq').focus()};const t=el('span','',"I only answer console questions I have checked, and this one isn't on my list yet. ");const z=el('div','ln');z.append(b);mike(t,z);return}
   const z=el('div','ln');z.hidden=!a.l.length;a.l.forEach(([x,u])=>z.append(u?link(u,x):el('span','',x)));const[,w]=mike(...(near?[el('b','','Closest question: '+near),el('br')]:[]),el('span','',a.a),z,(()=>{const m=el('small','','Checked with: ');m.append(a.su?link(a.su,a.s):a.s);return m})());
-  const v=el('div','did');v.append(el('span','','Did it work?'));['Yes','No'].forEach(k=>{const b=el('button','',k);b.onclick=()=>{v.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');hit('ask-'+k.toLowerCase());v.append(el('span','',k=='Yes'?'Good to hear.':$('.send')?'Sorry. Send it to me below.':'Sorry. Ask us under the video, link below.'));if(k=='No'&&$('.send'))$('.send').open=true};v.append(b)});w.append(v)};
+  did(w)};
+ const did=w=>{const v=el('div','did');v.append(el('span','','Did it work?'));['Yes','No'].forEach(k=>{const b=el('button','',k);b.onclick=()=>{v.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');hit('ask-'+k.toLowerCase());v.append(el('span','',k=='Yes'?'Good to hear.':$('.send')?'Sorry. Send it to me below.':'Sorry. Ask us under the video, link below.'));if(k=='No'&&$('.send'))$('.send').open=true};v.append(b)});w.append(v)};
  const draw=()=>{const A=DATA.ask.filter(a=>a.c.includes(c));Q.textContent='';A.slice(0,more?99:5).forEach(a=>{const b=el('button','',a.q);b.onclick=()=>say(a.q,a);Q.append(b)});
   if(A.length>5&&!more){const b=el('button','','More questions');b.onclick=()=>{more=true;draw()};Q.append(b)}B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==c))};
  B.forEach(b=>b.onclick=()=>{c=b.dataset.k;more=false;draw()});draw();
  $('#af').onsubmit=e=>{e.preventDefault();const q=$('#aq').value.trim();if(!q)return;const k=named(q);if(k&&k!=c){c=k;more=false;draw()}
-  const A=DATA.ask.filter(a=>a.c.includes(c)).map(a=>[score(q,a.q+' '+a.k),a]).sort((x,y)=>y[0]-x[0]);const Z=DATA.ask.map(a=>[score(q,a.q+' '+a.k),a]).sort((x,y)=>y[0]-x[0]);const T=A[0]&&A[0][0]?A[0][1]:Z[0][0]?Z[0][1]:null;say(q,T,T&&T.q);$('#aq').value=''};
+  const A=DATA.ask.filter(a=>a.c.includes(c)).map(a=>[score(q,a.q+' '+a.k),a]).sort((x,y)=>y[0]-x[0]);const Z=DATA.ask.map(a=>[score(q,a.q+' '+a.k),a]).sort((x,y)=>y[0]-x[0]);const T=A[0]&&A[0][0]?A[0][1]:Z[0][0]?Z[0][1]:null,sc=A[0]&&A[0][0]?A[0][0]:Z[0]?Z[0][0]:0;$('#aq').value='';
+  if(T&&(!V.mike||sc>=2&&sc>=0.6*words(q).length)){say(q,T,T.q);if(V.mike)fetch(V.mike+'/log',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({q,c})}).catch(()=>{});return}
+  askLive(q,T)};
+ /* live answer: web search + A.I. writer on our server; only the question leaves the page */
+ const clean=t=>t.replace(/\s*\[(?:V|[\d,\s]+)\]/g,'').trim();
+ const askLive=(q,T)=>{L.textContent='';L.append(el('div','me',q));
+  if(keep('vb-18')!='y'){const t=el('span','',"That one isn't in my checked list, so I would search the web with A.I. This part is for ages 18 and up. "),z=el('div','ln'),y=el('button','',"I'm 18 or older"),n=el('button','','No, skip it');y.onclick=()=>{keep('vb-18','y');askLive(q,T)};n.onclick=()=>say(q,T,T&&T.q);z.append(y,n);mike(t,z);return}
+  const[b0]=mike(el('span','','Searching Sony, Xbox and other guides for you…'));
+  fetch(V.mike+'/ask',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({q,c,adult:true})}).then(r=>r.json()).then(d=>{L.lastChild.remove();
+   if(d.mode=='ai'){const src=el('small','','Sources: ');(d.src||[]).forEach((x,i)=>{if(i)src.append(', ');src.append(link(x.u,x.t))});if(/\[V\]/.test(d.text)){if((d.src||[]).length)src.append(', ');src.append('Voxelbrief checked')}
+    const f=DATA.fix.map(x=>[score(q,x.t+' '+x.k),x]).sort((a,b)=>b[0]-a[0])[0],z=el('div','ln');if(f&&f[0]>=2)z.append(link(f[1].u,'Ours: '+f[1].t));z.hidden=!z.children.length;
+    const[,w]=mike(el('b','','A.I. answer from a web search. Check the source before you act.'),el('br'),el('span','',clean(d.text)),z,src);did(w);return}
+   const m={off:'I only help with consoles, controllers and gaming gear.',unsafe:"I can't help with that one. For official help, see PlayStation Support or Xbox Support.",limit:"That's all my web searches for you today. Come back tomorrow.",full:'My web searches are used up for today.',eu:"Web answers aren't available where you are yet.",nosrc:"I couldn't find a sure answer, and I won't guess."}[d.mode]||'I am busy right now. Try again in a minute.';
+   say(q,null);L.querySelector('.mk span').textContent=m+(T?' Closest checked answer: '+T.q+'. ':' ')}).catch(()=>{say(q,null)})};
  /* send to Mike: spam filters before anything leaves the page */
  const t0=Date.now();if($('#sf'))$('#sf').onsubmit=e=>{e.preventDefault();const x=$('#sq').value.trim(),m=$('#sm'),day=new Date().toLocaleDateString('en-CA'),n=(keep('vb-sent')||'').split('|');const used=n[0]==day?+n[1]:0;
   const bad=x.length<15?'Tell me a little more, at least 15 letters.':x.length>200?'Please keep it under 200 letters.':/https?:|www\.|\.(com|net|ru|io)\b|@/i.test(x)?'No links or addresses, please.':/\b(f+u+c+k\w*|sh[i1]t\w*|b[i1]tch\w*|n[i1]gg\w*|porn\w*|casino|crypto|viagra)\b/i.test(x)?'Please keep it clean.':/(.)\1{5}/.test(x)?'That looks like a typo.':used>2?'Three a day is the limit. Come back tomorrow.':'';
