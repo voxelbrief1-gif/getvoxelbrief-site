@@ -58,7 +58,7 @@ const Q=$('#qs');if(Q){let c='ps5',more=false;const B=$$('#ac button'),L=$('#log
   if(T&&(!V.mike||sc>=2&&sc>=0.6*words(q).length)){say(q,T,T.q);if(V.mike)fetch(V.mike+'/log',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({q,c})}).catch(()=>{});return}
   askLive(q,T)};
  /* live answer: web search + A.I. writer on our server; only the question leaves the page */
- const clean=t=>t.replace(/\s*\[(?:V|[\d,\s]+)\]/g,'').trim();
+ const clean=t=>t.replace(/\s*\[(?:V|[\d,\s]+)\]/g,'').replace(/\s*,+\s*(?=[.,;:!?]|$)/g,'').trim();
  const askLive=(q,T)=>{L.textContent='';L.append(el('div','me',q));
   if(keep('vb-18')!='y'){const t=el('span','',"That one isn't in my checked list, so I would search the web with A.I. This part is for ages 18 and up. "),z=el('div','ln'),y=el('button','',"I'm 18 or older"),n=el('button','','No, skip it');y.onclick=()=>{keep('vb-18','y');askLive(q,T)};n.onclick=()=>say(q,T,T&&T.q);z.append(y,n);mike(t,z);return}
   const[b0]=mike(el('span','','Searching Sony, Xbox and other guides for you…'));
