@@ -1,0 +1,42 @@
+name: gsc-access-test
+# Read-only check: can the seo-bot service account read Search Console for this site?
+# Prints only site addresses, permission level and a row count. Never prints the key.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet google-auth requests
+      - name: Check access
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+        run: |
+          python - <<'PY'
+          import json, os, datetime, requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+          info = json.loads(os.environ["GSC_SA_JSON"])
+          creds = service_account.Credentials.from_service_account_info(
+              info, scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+          creds.refresh(Request())
+          h = {"Authorization": "Bearer " + creds.token}
+          r = requests.get("https://searchconsole.googleapis.com/webmasters/v3/sites", headers=h, timeout=30)
+          print("sites status", r.status_code)
+          sites = r.json().get("siteEntry", []) if r.ok else []
+          for s in sites:
+              print("SITE", s.get("siteUrl"), s.get("permissionLevel"))
+          if not sites:
+              print("NO_SITES")
+          prop = "sc-domain:getvoxelbrief.com"
+          end = datetime.date.today(); start = end - datetime.timedelta(days=28)
+          q = requests.post(
+              "https://searchconsole.googleapis.com/webmasters/v3/sites/" + requests.utils.quote(prop, safe="") + "/searchAnalytics/query",
+              headers=h, json={"startDate": str(start), "endDate": str(end), "dimensions": ["query"], "rowLimit": 25}, timeout=30)
+          print("query status", q.status_code, "rows", len(q.json().get("rows", [])) if q.ok else q.text[:200])
+          PY
